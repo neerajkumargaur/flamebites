@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FlameBite | Fresh & Hot Burgers</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Extra small styles for cart toast & cart list -->
+  <style>
+    .cart-items-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0 0;
+      text-align: left;
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+    .cart-items-list li {
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cart-items-list li span {
+      display: inline-block;
+    }
+
+    .cart-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 90px;
+      background: #333;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">FlameBite</div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#deals">Deals</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- ORDER NOW wired in JS -->
+    <button id="order-now-btn" class="btn-primary">Order Now</button>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Fresh, Hot & Flame Grilled</h1>
+      <p>
+        Bite into juicy burgers, crispy fries, and icy drinks made just for you.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu">
+          <button class="btn-primary">View Menu</button>
+        </a>
+        <!-- Find a Store now opens Google Maps via JS -->
+        <button id="find-store-btn" type="button" class="btn-outline">Find a Store</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80"
+        alt="Flame grilled burger"
+        class="hero-img"
+      />
+    </div>
+  </section>
+
+  <!-- FULL MENU -->
+  <section id="menu" class="section">
+    <h2>Full Menu</h2>
+    <p class="section-subtitle">Burgers, sides, desserts & cool drinks – all in one place.</p>
+
+    <div class="card-grid">
+
+      <!-- BURGERS & SIDES -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Classic Flame Burger"
+        />
+        <h3>Classic Flame Burger</h3>
+        <p>Flame-grilled patty, melted cheese, fresh lettuce & signature sauce.</p>
+        <div class="price-row">
+          <span class="price">₹149</span>
+          <button class="btn-small" data-name="Classic Flame Burger" data-price="149">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1508737027454-e6454ef45afd?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Cheese Burst Combo"
+        />
+        <h3>Cheese Burst Combo</h3>
+        <p>Cheesy burger + medium fries + chilled soft drink.</p>
+        <div class="price-row">
+          <span class="price">₹249</span>
+          <button class="btn-small" data-name="Cheese Burst Combo" data-price="249">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Spicy Peri-Peri Fries"
+        />
+        <h3>Spicy Peri-Peri Fries</h3>
+        <p>Crispy fries tossed in fiery peri-peri seasoning.</p>
+        <div class="price-row">
+          <span class="price">₹99</span>
+          <button class="btn-small" data-name="Spicy Peri-Peri Fries" data-price="99">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Choco Lava Dessert"
+        />
+        <h3>Choco Lava Dessert</h3>
+        <p>Warm chocolate cake with a gooey molten center.</p>
+        <div class="price-row">
+          <span class="price">₹129</span>
+          <button class="btn-small" data-name="Choco Lava Dessert" data-price="129">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Veggie Crunch Burger"
+        />
+        <h3>Veggie Crunch Burger</h3>
+        <p>Crispy veg patty with veggies and tangy mayo.</p>
+        <div class="price-row">
+          <span class="price">₹139</span>
+          <button class="btn-small" data-name="Veggie Crunch Burger" data-price="139">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- SHAKES -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Oreo Blast Shake"
+        />
+        <h3>Oreo Blast Shake</h3>
+        <p>Thick vanilla shake blended with crunchy Oreo crumbs.</p>
+        <div class="price-row">
+          <span class="price">₹169</span>
+          <button class="btn-small" data-name="Oreo Blast Shake" data-price="169">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Strawberry Thick Shake"
+        />
+        <h3>Strawberry Thick Shake</h3>
+        <p>Rich strawberry shake topped with whipped cream.</p>
+        <div class="price-row">
+          <span class="price">₹159</span>
+          <button class="btn-small" data-name="Strawberry Thick Shake" data-price="159">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- COLD DRINKS -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Classic Cola"
+        />
+        <h3>Classic Cola (500 ml)</h3>
+        <p>Chilled fizzy cola to go perfectly with your meal.</p>
+        <div class="price-row">
+          <span class="price">₹79</span>
+          <button class="btn-small" data-name="Classic Cola (500 ml)" data-price="79">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1516685018646-549198525c1b?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Lemon Iced Tea"
+        />
+        <h3>Lemon Iced Tea</h3>
+        <p>Refreshing lemon flavoured iced tea served over ice.</p>
+        <div class="price-row">
+          <span class="price">₹89</span>
+          <button class="btn-small" data-name="Lemon Iced Tea" data-price="89">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Mint Mojito Cooler"
+        />
+        <h3>Mint Mojito Cooler</h3>
+        <p>Mint, lime and soda — the coolest refreshing drink.</p>
+        <div class="price-row">
+          <span class="price">₹109</span>
+          <button class="btn-small" data-name="Mint Mojito Cooler" data-price="109">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- EXTRA DESSERT -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1464306076886-da185f6a9d05?auto=format&fit=crop&w=800&q=80"
+          class="card-img"
+          alt="Sundae Swirl Cup"
+        />
+        <h3>Sundae Swirl Cup</h3>
+        <p>Soft serve ice cream topped with chocolate and nuts.</p>
+        <div class="price-row">
+          <span class="price">₹119</span>
+          <button class="btn-small" data-name="Sundae Swirl Cup" data-price="119">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEALS SECTION -->
+  <section id="deals" class="section section-alt">
+    <h2>Today’s Hot Deals</h2>
+    <div class="deals-grid">
+      <div class="deal">
+        <h3>2 Burgers @ ₹199</h3>
+        <p>Choose any 2 classic burgers and save big.</p>
+      </div>
+      <div class="deal">
+        <h3>College Combo</h3>
+        <p>Burger + Fries + Drink @ ₹179 (Valid with ID).</p>
+      </div>
+      <div class="deal">
+        <h3>Family Feast</h3>
+        <p>4 burgers + 2 fries + 2 drinks @ ₹599.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section">
+    <h2>About FlameBite</h2>
+    <p class="about-text">
+      FlameBite is a fictional fast-food brand created for a college project.
+      Inspired by real-world burger chains, this website design focuses on
+      clean layout, bold headings and tempting food descriptions.
+    </p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section section-alt">
+    <h2>Contact & Feedback</h2>
+    <p class="section-subtitle">
+      Have a suggestion or issue with your order? Tell us and we'll get back to you.
+    </p>
+
+    <form id="contactForm" class="contact-form">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" type="text" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">Send Message</button>
+
+      <!-- Success message -->
+      <p
+        id="contactSuccess"
+        style="display:none; margin-top:10px; color:#2e7d32; font-size:0.9rem;"
+      >
+        ✅ Thanks! Your message has been recorded.
+      </p>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <h3>FlameBite</h3>
+        <p>Serving smiles, one burger at a time.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: hello@flamebite.com</p>
+        <p>Phone: +91-98765-43210</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <p>Instagram · Facebook · X</p>
+      </div>
+    </div>
+    <p class="footer-bottom">
+      © 2025 FlameBite. For educational / project use only.
+    </p>
+  </footer>
+
+  <!-- FLOATING CART BADGE -->
+  <div class="cart-fab">
+    🛒 <span id="cart-count">0</span>
+  </div>
+
+  <!-- SMALL "ADDED TO CART" TOAST -->
+  <div id="cart-toast" class="cart-toast">Item added to cart</div>
+
+  <!-- CART MODAL -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-modal-content">
+      <h3>Order Summary</h3>
+
+      <!-- Cart items list -->
+      <ul id="cart-items" class="cart-items-list"></ul>
+
+      <!-- Total -->
+      <p style="margin-top:10px;">
+        <strong>Total: ₹<span id="cart-total">0</span></strong>
+      </p>
+
+      <!-- Checkout / payment section -->
+      <div id="checkout-section" style="margin-top:16px; display:none; text-align:left;">
+        <h4>Delivery & Payment Details</h4>
+
+        <div class="form-group">
+          <label for="checkout-name">Full Name</label>
+          <input id="checkout-name" type="text" placeholder="Your name" />
+        </div>
+
+        <div class="form-group">
+          <label for="checkout-phone">Phone</label>
+          <input id="checkout-phone" type="tel" placeholder="10-digit number" />
+        </div>
+
+        <div class="form-group">
+          <label for="checkout-address">Delivery Address</label>
+          <textarea id="checkout-address" rows="3" placeholder="Flat / Street / Area"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Payment Method</label>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.9rem;">
+            <label><input type="radio" name="payment" value="COD" checked /> Cash on Delivery</label>
+            <label><input type="radio" name="payment" value="UPI" /> UPI</label>
+            <label><input type="radio" name="payment" value="Card" /> Card</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order success message -->
+      <p
+        id="order-success"
+        style="display:none; margin-top:12px; color:#2e7d32; font-size:0.9rem;"
+      >
+        ✅ Order placed! Your food will be ready soon.
+      </p>
+
+      <!-- Modal buttons -->
+      <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button id="checkout-btn" class="btn-outline">Proceed to Checkout</button>
+        <button id="place-order-btn" class="btn-primary" style="display:none;">Place Order</button>
+        <button id="close-cart-modal" class="btn-primary" style="background:#eee; color:#333;">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMPLE CART + MODAL + CONTACT + ORDER + FIND-STORE SCRIPT -->
+  <script>
+    // ---------- CART STATE ----------
+    let cart = []; // each item: { name, price }
+    let cartTotal = 0;
+
+    const cartCountSpan = document.getElementById('cart-count');
+    const addToCartButtons = document.querySelectorAll('.btn-small');
+
+    const cartFab = document.querySelector('.cart-fab');
+    const cartModal = document.getElementById('cart-modal');
+    const cartItemsList = document.getElementById('cart-items');
+    const cartTotalSpan = document.getElementById('cart-total');
+
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const checkoutSection = document.getElementById('checkout-section');
+    const placeOrderBtn = document.getElementById('place-order-btn');
+    const orderSuccess = document.getElementById('order-success');
+    const closeCartModal = document.getElementById('close-cart-modal');
+
+    const cartToast = document.getElementById('cart-toast');
+
+    // Checkout form fields
+    const checkoutName = document.getElementById('checkout-name');
+    const checkoutPhone = document.getElementById('checkout-phone');
+    const checkoutAddress = document.getElementById('checkout-address');
+
+    // ORDER NOW button
+    const orderNowBtn = document.getElementById('order-now-btn');
+
+    // FIND STORE button
+    const findStoreBtn = document.getElementById('find-store-btn');
+
+    // ---------- TOAST ----------
+    let toastTimeout;
+    function showToast(message) {
+      cartToast.textContent = message;
+      cartToast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        cartToast.classList.remove('show');
+      }, 1500);
+    }
+
+    // ---------- UPDATE CART UI ----------
+    function updateCartUI() {
+      cartItemsList.innerHTML = '';
+
+      if (cart.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'Your cart is empty.';
+        cartItemsList.appendChild(li);
+        cartTotalSpan.textContent = '0';
+        cartCountSpan.textContent = '0';
+        return;
+      }
+
+      cart.forEach((item) => {
+        const li = document.createElement('li');
+        const nameSpan = document.createElement('span');
+        const priceSpan = document.createElement('span');
+
+        nameSpan.textContent = item.name;
+        priceSpan.textContent = `₹${item.price}`;
+
+        li.appendChild(nameSpan);
+        li.appendChild(priceSpan);
+        cartItemsList.appendChild(li);
+      });
+
+      cartTotalSpan.textContent = cartTotal.toString();
+      cartCountSpan.textContent = cart.length.toString();
+    }
+
+    // ---------- ADD TO CART ----------
+    addToCartButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const price = Number(button.dataset.price || 0);
+        const name = button.dataset.name || 'Item';
+
+        cart.push({ name, price });
+        cartTotal += price;
+
+        updateCartUI();
+        showToast(`Added "${name}" to cart`);
+      });
+    });
+
+    // ---------- OPEN / CLOSE CART MODAL ----------
+    cartFab.addEventListener('click', () => {
+      updateCartUI();
+      orderSuccess.style.display = 'none';
+      checkoutSection.style.display = 'none';
+      placeOrderBtn.style.display = 'none';
+      cartModal.classList.add('show');
+    });
+
+    closeCartModal.addEventListener('click', () => {
+      cartModal.classList.remove('show');
+    });
+
+    cartModal.addEventListener('click', (event) => {
+      if (event.target === cartModal) {
+        cartModal.classList.remove('show');
+      }
+    });
+
+    // ---------- ORDER NOW BUTTON ----------
+    orderNowBtn.addEventListener('click', () => {
+      if (cart.length > 0) {
+        // If items already in cart -> open modal
+        updateCartUI();
+        orderSuccess.style.display = 'none';
+        checkoutSection.style.display = 'none';
+        placeOrderBtn.style.display = 'none';
+        cartModal.classList.add('show');
+      } else {
+        // No items -> scroll to menu
+        const menuSection = document.getElementById('menu');
+        if (menuSection && menuSection.scrollIntoView) {
+          menuSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+
+    // ---------- CHECKOUT & ORDER ----------
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Your cart is empty. Please add some items first.');
+        return;
+      }
+      checkoutSection.style.display = 'block';
+      placeOrderBtn.style.display = 'inline-block';
+      orderSuccess.style.display = 'none';
+    });
+
+    placeOrderBtn.addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Your cart is empty. Please add some items first.');
+        return;
+      }
+
+      const name = checkoutName.value.trim();
+      const phone = checkoutPhone.value.trim();
+      const address = checkoutAddress.value.trim();
+      const paymentMethodInput = document.querySelector('input[name="payment"]:checked');
+      const paymentMethod = paymentMethodInput ? paymentMethodInput.value : '';
+
+      if (!name || !phone || !address || !paymentMethod) {
+        alert('Please fill all delivery and payment details.');
+        return;
+      }
+
+      // Fake "order placed"
+      orderSuccess.textContent =
+        `✅ Order placed! Thank you, ${name}. Payment: ${paymentMethod}.`;
+      orderSuccess.style.display = 'block';
+
+      // Reset cart
+      cart = [];
+      cartTotal = 0;
+      updateCartUI();
+
+      // Clear form
+      checkoutName.value = '';
+      checkoutPhone.value = '';
+      checkoutAddress.value = '';
+    });
+
+    // ---------- CONTACT FORM LOGIC ----------
+    const contactForm = document.getElementById('contactForm');
+    const contactSuccess = document.getElementById('contactSuccess');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault(); // Stop page reload
+
+      contactSuccess.style.display = 'block';
+      contactForm.reset();
+    });
+
+    // ---------- FIND STORE (OPEN GOOGLE MAPS) ----------
+    findStoreBtn.addEventListener('click', () => {
+      // Opens Google Maps in a new tab with a generic search
+      window.open('https://www.google.com/maps/search/burger+near+me', '_blank');
+    });
+  </script>
+</body>
+</html>
